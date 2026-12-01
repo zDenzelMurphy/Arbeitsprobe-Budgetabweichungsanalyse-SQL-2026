@@ -8,7 +8,7 @@ Eine Arbeitsprobe zur Soll-Ist-Analyse synthetischer Kostenstellendaten. Sie zei
 - Für K200 / Marketing, Konto A30, liegen die Ist-Kosten im November und Dezember 60–65 % unter Plan.
 - Für K500 / IT, Konto A50, liegen die Oktoberkosten 110 % über Plan. Eine Aufschlüsselung zeigt eine Softwarelizenz über 8.189,41 €; sie ist größer als die gesamte Planüberschreitung von 5.436,61 €. Das stützt die Hypothese einer einmaligen Anschaffung, beweist sie aber nicht.
 
-Die Daten sind vollständig synthetisch. Die Abfrage berücksichtigt nur Budgetpositionen mit mindestens einer Buchung und zeigt Abweichungen ab 2.500 € absolut; das sind bewusste Grenzen dieser Auswertung.
+Die Daten sind vollständig synthetisch. Die Abfrage berücksichtigt nur Budgetpositionen mit mindestens einer Buchung und zeigt Abweichungen ab 2.500 € absolut; dies sind bewusste Grenzen der Auswertung.
 
 ## Belegkette
 
@@ -26,7 +26,7 @@ Die Datenbank ist zum direkten Ausführen der Abfragen gedacht. Die CSV-Dateien 
 
 ## Ergebnisse ohne Kommandozeile ansehen
 
-Du musst keine Befehle ausführen, um die Arbeitsprobe nachzuvollziehen. Öffne einfach die gespeicherten Ergebnisdateien:
+Für die Prüfung der Arbeitsprobe ist kein Terminal nötig. Die gespeicherten Ergebnisdateien können direkt geöffnet werden:
 
 - [Ergebnis der Hauptabfrage](abweichungsanalyse.csv)
 - [Ergebnis der Ursachenanalyse](abweichungsanalyse_moegliche_ursache.csv)
@@ -35,13 +35,13 @@ Die gleichnamigen SQL-Dateien zeigen, wie diese Ergebnisse berechnet werden.
 
 ## Optional: SQL-Abfragen selbst ausführen
 
-Dafür brauchst du die SQLite-CLI. CLI steht für *Command Line Interface* – hier ist damit das Programm `sqlite3` gemeint, das du über ein Terminal wie PowerShell oder Windows Terminal bedienst. SQLite muss dafür installiert sein.
+Zum Ausführen der Abfragen wird die SQLite-CLI benötigt. CLI steht für *Command Line Interface* (Kommandozeilenprogramm). Hier ist damit `sqlite3` gemeint, das über ein Terminal wie PowerShell oder Windows Terminal bedient wird. SQLite muss dafür installiert sein.
 
-Öffne im Terminal den Repository-Ordner und führe **jeweils einen Befehl einzeln** aus:
+Im Terminal wird der Repository-Ordner geöffnet. Anschließend wird jeweils **ein Befehl einzeln** ausgeführt:
 
 ```sh
 sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse.sql"
 sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse_moegliche_ursache.sql"
 ```
 
-Dabei öffnet `sqlite3` die Datenbankdatei. `-header -csv` zeigt das Ergebnis mit Spaltennamen im CSV-Format; `.read` führt die angegebene SQL-Datei aus. Das Ergebnis erscheint im Terminal und überschreibt die gespeicherten Referenzdateien nicht. Du kannst es anschließend mit der passenden CSV-Datei vergleichen.
+Dabei öffnet `sqlite3` die Datenbankdatei. `-header -csv` zeigt das Ergebnis mit Spaltennamen im CSV-Format; `.read` führt die angegebene SQL-Datei aus. Das Ergebnis erscheint im Terminal und überschreibt die gespeicherten Referenzdateien nicht. Ein Vergleich mit der passenden CSV-Datei ist anschließend möglich.
