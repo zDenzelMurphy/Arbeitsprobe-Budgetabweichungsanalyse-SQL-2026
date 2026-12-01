@@ -24,24 +24,11 @@ Die Daten sind vollständig synthetisch. Die Abfrage berücksichtigt nur Budgetp
 
 Die Datenbank ist zum direkten Ausführen der Abfragen gedacht. Die CSV-Dateien machen Eingaben und gespeicherte Ergebnisse prüfbar. Die Schema-Datei beschreibt die Tabellen, lädt aber die CSV-Daten nicht selbst in eine neue Datenbank.
 
-## Ergebnisse ohne Kommandozeile ansehen
+## Ergebnisse und Abfragen nachvollziehen
 
-Für die Prüfung der Arbeitsprobe ist kein Terminal nötig. Die gespeicherten Ergebnisdateien können direkt geöffnet werden:
+Die gespeicherten Ergebnisse lassen sich direkt in GitHub oder einem Tabellenprogramm ansehen:
 
 - [Ergebnis der Hauptabfrage](abweichungsanalyse.csv)
 - [Ergebnis der Ursachenanalyse](abweichungsanalyse_moegliche_ursache.csv)
 
-Die gleichnamigen SQL-Dateien zeigen, wie diese Ergebnisse berechnet werden.
-
-## Optional: SQL-Abfragen selbst ausführen
-
-Zum Ausführen der Abfragen wird die SQLite-CLI benötigt. CLI steht für *Command Line Interface* (Kommandozeilenprogramm). Hier ist damit `sqlite3` gemeint, das über ein Terminal wie PowerShell oder Windows Terminal bedient wird. SQLite muss dafür installiert sein.
-
-Im Terminal wird der Repository-Ordner geöffnet. Anschließend wird jeweils **ein Befehl einzeln** ausgeführt:
-
-```sh
-sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse.sql"
-sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse_moegliche_ursache.sql"
-```
-
-Dabei öffnet `sqlite3` die Datenbankdatei. `-header -csv` zeigt das Ergebnis mit Spaltennamen im CSV-Format; `.read` führt die angegebene SQL-Datei aus. Das Ergebnis erscheint im Terminal und überschreibt die gespeicherten Referenzdateien nicht. Ein Vergleich mit der passenden CSV-Datei ist anschließend möglich.
+Die SQL-Dateien dokumentieren, wie die Werte berechnet werden. Die Abfragen sind für SQLite geschrieben; für andere Datenbanksysteme wäre eine Anpassung erforderlich.
