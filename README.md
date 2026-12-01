@@ -35,7 +35,7 @@ Die gleichnamigen SQL-Dateien zeigen, wie diese Ergebnisse berechnet werden.
 
 ## Optional: SQL-Abfragen selbst ausführen
 
-Dafür brauchst du die SQLite-CLI. CLI steht für *Command Line Interface* – hier ist damit das Programm `sqlite3) gemeint, das du über ein Terminal wie PowerShell oder Windows Terminal bedienst. SQLite muss dafür installiert sein.
+Dafür brauchst du die SQLite-CLI. CLI steht für *Command Line Interface* – hier ist damit das Programm `sqlite3` gemeint, das du über ein Terminal wie PowerShell oder Windows Terminal bedienst. SQLite muss dafür installiert sein.
 
 Öffne im Terminal den Repository-Ordner und führe **jeweils einen Befehl einzeln** aus:
 
