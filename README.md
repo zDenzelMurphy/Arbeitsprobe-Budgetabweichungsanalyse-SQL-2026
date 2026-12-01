@@ -1,35 +1,37 @@
-# Arbeitsprobe-Budgetabweichungsanalyse-SQL-2026
+# Budgetabweichungsanalyse mit SQL
 
-SQL-Analyse einer synthetischen Kostenstellen-Datenbank: Soll-Ist-Vergleich per
-JOIN und GROUP BY, größte Budgetabweichungen identifiziert.
+Eine Arbeitsprobe zur Soll-Ist-Analyse synthetischer Kostenstellendaten. Sie zeigt den Weg von einzelnen Buchungen über eine SQL-Auswertung zu einer nachvollziehbaren Ursachenhypothese.
 
-## Daten
-Vier Tabellen (Kostenstellen, Konten, Budget, Buchungen), vollständig synthetisch
-erzeugt. Buchungen liegen als Einzelbelege vor (mehrere pro Kostenstelle/Konto/Monat),
-Budget liegt bereits als Monatswert vor.
+## Ergebnis in Kürze
 
-## Vorgehen
-1. Einzelbuchungen je Kostenstelle, Konto und Monat aggregiert (GROUP BY + SUM)
-2. Mit dem Budget verknüpft (JOIN über Kostenstelle, Konto, Periode)
-3. Abweichung absolut und prozentual berechnet
-4. Auf die größten Abweichungen gefiltert und sortiert
+- Die Abfrage aggregiert Buchungen je Kostenstelle, Konto und Monat, verknüpft sie mit dem Monatsbudget und sortiert nach absoluter Abweichung.
+- Für K200 / Marketing, Konto A30, liegen die Ist-Kosten im November und Dezember 60–65 % unter Plan.
+- Für K500 / IT, Konto A50, liegen die Oktoberkosten 110 % über Plan. Eine Aufschlüsselung zeigt eine Softwarelizenz über 8.189,41 €; sie ist größer als die gesamte Planüberschreitung von 5.436,61 €. Das stützt die Hypothese einer einmaligen Anschaffung, beweist sie aber nicht.
 
-Finale Query: abweichungsanalyse.sql abweichungsanalyse.csv
+Die Daten sind vollständig synthetisch. Die Abfrage berücksichtigt nur Budgetpositionen mit mindestens einer Buchung und zeigt Abweichungen ab 2.500 € absolut; das sind bewusste Grenzen dieser Auswertung.
 
-## Ergebnisse
-- **K200 (Marketing) / Konto A30:** im November und Dezember 60–65 % unter Budget
-- **K500 (IT) / Konto A50:** im Oktober 110 % über Budget
+## Belegkette
 
-## Ursachenanalyse (Beispiel K500/A50, Oktober)
-Aufschlüsselung der Einzelbuchungen zeigt: eine einzelne Position
-("Softwarelizenz", 8.189,41 €) macht 78,9 % der Oktober-Ist-Kosten aus und ist größer als die gesamte Überschreitung (5.436,61 €). 
-Das deutet stärker auf eine einmalige Anschaffung als auf einen dauerhaften Kostenanstieg hin.
+| Zweck | Datei |
+|---|---|
+| Ausführbare SQLite-Datenbank | `budgetabweichung_2026.db` |
+| Tabellendaten zur direkten Einsicht | `buchungen.csv`, `budget.csv`, `konten.csv`, `kostenstellen.csv` |
+| Tabellenstruktur (CREATE TABLE) | `budgetabweichung_2026.db.sql` |
+| Hauptabfrage | `abweichungsanalyse.sql` |
+| Gespeichertes Referenzergebnis der Hauptabfrage | `abweichungsanalyse.csv` |
+| Ursachenabfrage zum Oktober-Ausreißer | `abweichungsanalyse_moegliche_ursache.sql` |
+| Gespeichertes Referenzergebnis der Ursachenabfrage | `abweichungsanalyse_moegliche_ursache.csv` |
 
-Query: abweichungsanalyse_moegliche_ursache.sql abweichungsanalyse_moegliche_ursache.csv
+Die Datenbank ist zum direkten Ausführen der Abfragen gedacht. Die CSV-Dateien machen Eingaben und gespeicherte Ergebnisse prüfbar. Die Schema-Datei beschreibt die Tabellen, lädt aber die CSV-Daten nicht selbst in eine neue Datenbank.
 
-## Mögliche nächste Schritte
-- Für K500/A50 prüfen, ob es sich tatsächlich um eine Einmalanschaffung handelt
-  (z. B. Mehrjahreslizenz im Voraus bezahlt) oder ob monatlich wiederkehrend
-  mit ähnlichen Beträgen zu rechnen ist
-- Für K200/A30 prüfen, ob eine geplante Kampagne ausgefallen ist, oder ob das
-  Budget für Q4 grundsätzlich zu hoch angesetzt war
+## Abfragen nachvollziehen
+
+Voraussetzung ist die SQLite-Kommandozeile. Im Repository-Ordner:
+
+```sh
+sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse.sql"
+sqlite3 -header -csv budgetabweichung_2026.db ".read abweichungsanalyse_moegliche_ursache.sql"
+```
+
+Die ausgegebenen Zeilen lassen sich mit den jeweiligen Referenz-CSV-Dateien vergleichen. Die Hauptabfrage filtert auf absolute Abweichungen über 2.500 € und gibt die zehn größten zurück. Prozentuale Abweichungen werden zusätzlich berechnet, sind aber kein Filterkriterium.
+
