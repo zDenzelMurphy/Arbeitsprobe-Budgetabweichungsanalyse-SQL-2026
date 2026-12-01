@@ -31,4 +31,4 @@ Die gespeicherten Ergebnisse lassen sich direkt in GitHub oder einem Tabellenpro
 - [Ergebnis der Hauptabfrage](abweichungsanalyse.csv)
 - [Ergebnis der Ursachenanalyse](abweichungsanalyse_moegliche_ursache.csv)
 
-Die SQL-Dateien dokumentieren, wie die Werte berechnet werden. Die Abfragen sind für SQLite geschrieben; für andere Datenbanksysteme wäre eine Anpassung erforderlich.
+Die SQL-Dateien dokumentieren, wie die Werte berechnet werden. Die CSV-Datensätze lassen sich auch in andere relationale Datenbanken importieren. Die bereitgestellte Datenbankdatei ist im SQLite-Format; die SQL-Abfragen sind für SQLite geschrieben und benötigen in anderen Datenbanksystemen gegebenenfalls kleinere Syntaxanpassungen.
